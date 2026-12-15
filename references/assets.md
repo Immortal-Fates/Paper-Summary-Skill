@@ -39,13 +39,13 @@ python3 <paper-summary-skill-dir>/scripts/extract_assets.py <subcommand> ...
    ```
    也支持直接对 PDF 页面裁剪（传 `--pdf <paper.pdf> --page <N>`）。其他可用子命令：`info`（查看页数与尺寸）、`extract-raw`（通过 `pdfimages` 提取嵌入位图）。
 
-## 3. 确定性选图规则
+## 3. 按证据选图，不限定数量
 
 1. **先扫描再选图**：优先用 `scan-figures` 获取所有图表的真实 Caption 与引用位置，避免盲猜。
 2. **方法章节优先**：在方法章节（如 `Method` / `Approach` / `Architecture`）首次被 `\ref{fig:...}` 引用的总览或机理图，优先放入 `Core Mechanism`。
-3. **框架图与实验图严格分流**：
-   - `Core Mechanism` 只放框架总览、架构图、工作流或机理示意图（Caption 常含 `Overview`, `Architecture`, `Framework`, `Pipeline`, `Workflow`, `Illustration`）。
-   - 实验对比、消融、Scaling 曲线、实测 Loss 曲线、评测表（Caption 常含 `Benchmark`, `Comparison`, `Ablation`, `Results`, `Evaluation`, `Scaling`）一律放入 `Experiment`。
+3. **优先取原图表而非重绘或重复抄表；按论点就近放置**：
+   - `Core Mechanism` 优先放框架总览、架构图、工作流或机理示意图（Caption 常含 `Overview`, `Architecture`, `Framework`, `Pipeline`, `Workflow`, `Illustration`）。
+   - 实验对比、消融、Scaling 曲线、实测 Loss 曲线、评测表（Caption 常含 `Benchmark`, `Comparison`, `Ablation`, `Results`, `Evaluation`, `Scaling`）有对应实测章节时放入 `Experiment`。
 4. **图注绑定原文 Caption**：每张图片下方紧跟一个同级缩进的 `> [!NOTE]`，首行直接复用真实 Caption（如 `Figure 1: Overview of ...`），随后用清晰视觉锚点（`Left:`、`Right:`、`(a)`、`Row:` 等）解释各面板含义。
 
 ## 4. Visual QA 检查
@@ -55,6 +55,9 @@ python3 <paper-summary-skill-dir>/scripts/extract_assets.py <subcommand> ...
 - **表格截图**：必须包含完整表头/标题和主要数据行，不能截断。
 - **多面板图**：被引用的所有子图必须完整保留。
 - **图文一致**：正文与 `> [!NOTE]` 中提到的数值、硬件配置和面板锚点必须同时与截图可见内容及论文原文一致，不凭记忆补全。
+
+- **读图指引**：原编号和图注之后指出先看哪个轴、面板或行列，固定什么、比较什么、读出什么差异及证据边界。缺图时保留原文定位和文字解释，不造图注或占位链接。
+- **路径回读**：从最终笔记所在目录逐条解析新图片相对路径，检查大小写、文件存在、非空且能解码，核对图片与图号，禁止绝对路径、越界和覆盖原资产。移动或改名后重查；未完成视觉核验时明确说明。
 
 ## 5. 信源优先级与 PDF 回退阅读
 
