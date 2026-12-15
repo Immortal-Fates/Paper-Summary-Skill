@@ -5,7 +5,12 @@ description: 仅用于增量论文笔记的 Typora Markdown 排版、元数据�
 
 # 论文增量排版
 
-只做 Typora 呈现与验收。已有筛选稿直接排版，缺证据标出，不重跑学习。直接收到论文总结任务时，标记本规范已加载，复用上下文中的 knowledge-aware-learning；否则先查同客户端已发现的入口，再依次查 ~/.pi/agent/skills、~/.codex/skills、~/.gemini/skills、~/.agents/skills 下的 knowledge-aware-learning/SKILL.md，最后查本文件真实目录上两级的 skills/knowledge-aware-learning/SKILL.md（子模块布局）。取首个可读入口及其 references/paper.md，在当前任务内遵循其知识匹配、内容核验和自动维护规则一次，随后按本规范验收，不回调、不递归、不另跑总结。缺少主技能时只排版已有稿件，说明限制。原笔记默认只读；仅按明确授权编辑，保留原批注、资产及无关内容，回读核对。
+只做 Typora 呈现与验收。已有筛选稿直接排版，缺证据标出，不重跑学习。直接收到论文总结任务时，标记本规范已加载，复用上下文中的 knowledge-aware-learning；否则先查同客户端已发现的入口，再依次查 ~/.pi/agent/skills、~/.codex/skills、~/.gemini/skills、~/.agents/skills 下的 knowledge-aware-learning/SKILL.md，最后查本文件真实目录上两级的 skills/knowledge-aware-learning/SKILL.md（子模块布局）。取首个可读入口及其 references/paper.md，在当前任务内遵循其知识匹配、内容核验和自动维护规则一次，随后按本规范验收，不回调、不递归、不另跑总结。缺少主技能时只排版已有稿件，说明限制。
+
+## 论文笔记保存
+
+单篇和批量均默认每篇写入各自论文目录的 `NOTES.md`，图表用相对路径 `assets/NOTES.assets/`。不自动加版本号。仅用户明确要求另存或不覆盖时改用指定文件名，未指定名称且需避开冲突时先询问；另存图表目录随笔记主文件名变化。
+写前先读已有的 `NOTES.md` 和已存在的另存目标，保留原笔记、批注、元数据和资产。仅在明确授权范围内合并，写后回读核对；需修改已有笔记但未获授权时，先询问，不覆盖、不另起版本，也不写入该篇图表。批量中多篇共用同一目标时先确认各篇目录。
 
 ## 结构验收
 新稿第一行用唯一一级标题写完整原题，元数据另起一段。方法型按下列顺序独立成节；其他类型依主技能按证据适配，理论或综述无流程、实测时省略对应节，不凑算法框。

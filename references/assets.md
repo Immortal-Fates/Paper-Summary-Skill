@@ -14,7 +14,7 @@ python3 <paper-summary-skill-dir>/scripts/extract_assets.py <subcommand> ...
 
 ## 2. 常用工具链命令
 
-图片统一保存到笔记同级目录的 `assets/<note-file-base>.assets/<filename>`，并在 Markdown 中使用相对路径引用（`assets/<note-file-base>.assets/<filename>`）。
+先确认笔记写入权限。默认笔记为 `NOTES.md`，下文的 `<note-file-base>` 默认为 `NOTES`，仅明确另存时替换为实际笔记主文件名。图片统一保存到笔记同级目录的 `assets/<note-file-base>.assets/<filename>`，并在 Markdown 中使用相对路径引用（`assets/<note-file-base>.assets/<filename>`）。
 
 1. **扫描全量图表清单（推荐先运行）**：
    ```bash
