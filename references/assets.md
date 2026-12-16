@@ -46,7 +46,7 @@ python3 <paper-summary-skill-dir>/scripts/extract_assets.py <subcommand> ...
 3. **优先取原图表而非重绘或重复抄表；按论点就近放置**：
    - `Core Mechanism` 优先放框架总览、架构图、工作流或机理示意图（Caption 常含 `Overview`, `Architecture`, `Framework`, `Pipeline`, `Workflow`, `Illustration`）。
    - 实验对比、消融、Scaling 曲线、实测 Loss 曲线、评测表（Caption 常含 `Benchmark`, `Comparison`, `Ablation`, `Results`, `Evaluation`, `Scaling`）有对应实测章节时放入 `Experiment`。
-4. **图注绑定原文 Caption**：每张图片下方紧跟一个同级缩进的 `> [!NOTE]`，首行直接复用真实 Caption（如 `Figure 1: Overview of ...`），随后用清晰视觉锚点（`Left:`、`Right:`、`(a)`、`Row:` 等）解释各面板含义。
+4. **图注绑定原文 Caption**：每张图片下方紧跟一个`> [!NOTE]`，首行直接复用真实 Caption（如 `Figure 1: Overview of ...`），随后用清晰视觉锚点（`Left:`、`Right:`、`(a)`、`Row:` 等）解释各面板含义。
 
 ## 4. Visual QA 检查
 

@@ -1,0 +1,5 @@
+$front# $display
+
+$bibliography
+
+$body
